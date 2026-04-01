@@ -1,0 +1,276 @@
+/* App Layout */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.app-header p {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Sections */
+.exercise-section {
+  padding: 20px 0 40px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.exercise-section:last-child {
+  border-bottom: none;
+}
+
+.exercise-section h2 {
+  font-size: 1.5rem;
+  color: var(--color-secondary);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+/* Component Cards */
+.component-card {
+  margin-bottom: 20px;
+}
+
+.component-card h3 {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: var(--color-text-muted);
+}
+
+/* Specific Utilities */
+.action-btn {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.cycle-btn {
+  margin-top: 20px;
+}
+
+.custom-button {
+  padding: 10px 20px;
+  color: white;
+  font-weight: bold;
+  background-color: var(--btn-bg, var(--color-primary));
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin-bottom: 15px;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.mirrored-text {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* --- Task 2: Mirror Image Styles --- */
+/* --- Choice 1: Literal Mirror (Flipped) Styles (Commented-out) ---
+.mirror-flip {
+  transform: scaleX(-1);
+  margin-left: 10px;
+}
+*/
+
+/* --- Choice 2: Simple Mirror Styles (Active) --- */
+.mirrored-text strong {
+  display: inline-block;
+  color: var(--color-primary);
+  font-style: normal;
+  margin-left: 10px;
+}
+
+/* Traffic Light */
+.traffic-light-container {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: max-content;
+  margin: 0 auto;
+  border: 2px solid #444;
+}
+
+.light {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.light.active {
+  opacity: 1;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.red-light {
+  background-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.yellow-light {
+  background-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.green-light {
+  background-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.traffic-message {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.light-red .traffic-message {
+  color: var(--color-danger);
+}
+
+.light-yellow .traffic-message {
+  color: var(--color-warning);
+}
+
+.light-green .traffic-message {
+  color: var(--color-success);
+}
+
+/* Todo List */
+.lists-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.list-section {
+  flex: 1;
+  min-width: 250px;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.list-section h4 {
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  color: var(--color-primary);
+}
+
+.list-section ul {
+  list-style: none;
+}
+
+.list-section li {
+  background-color: var(--color-surface);
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border-left: 3px solid var(--color-secondary);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-add-btn {
+  margin-bottom: 15px;
+}
+
+/* Color Box Refactor */
+.color-box {
+  width: 150px;
+  height: 150px;
+  background-color: var(--color-primary);
+  transition: background-color 0.3s ease;
+  margin: 0 auto;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.color-box.hovered {
+  background-color: var(--color-danger);
+}
+
+/* Toggle Logic */
+.toggle-text {
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.toggle-text.on {
+  color: var(--color-success);
+}
+
+.toggle-text.off {
+  color: var(--color-danger);
+}
+
+.list-item-simple {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 5px;
+  border-radius: 4px;
+  list-style: none;
+}
